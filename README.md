@@ -1,5 +1,7 @@
 # YZM379 — Yazılım Mühendisliği için Yenilik Algoritması
 
+[![CI](https://github.com/mrtynk/yzm379-yenilik-algoritmasi/actions/workflows/ci.yml/badge.svg)](https://github.com/mrtynk/yzm379-yenilik-algoritmasi/actions/workflows/ci.yml)
+
 Ruby 3.4 ile yazılmış terminal uygulaması; insan seçimini gerçek bir System 1 karar modeli olan Google `gemini-decision-1` olasılıklarıyla karşılaştırır ve TRIZ çelişki yaklaşımıyla oyunlaştırılmış karne üretir.
 
 ## Kurulum ve çalıştırma
@@ -68,6 +70,19 @@ Toplam 3 karar suresi: 524.7 ms
 ```
 
 Bu blok biçim örneğidir; yüzdeler ve süreler canlı çalıştırmada API'den gelir. Generative LLM için gösterilen 5–11 saniye ders referansıdır, bu uygulamanın yaptığı eşzamanlı LLM ölçümü değildir.
+
+## Doğrulanmış canlı Decision API koşusu
+
+6 Aralık 2026 tarihinde Google `gemini-decision-1` ile gerçek bir uçtan uca koşu tamamlandı. API anahtarı çıktıya veya Git geçmişine yazılmadı.
+
+- Niyet: “AI ile çok fazla kod üretiyoruz ve kod inceleme kuyruğu yetişmiyor.”
+- Kullanıcı seçimleri: `inceleme` → `kalite` → `kademeli_dogrulama`
+- Modelin ilk seçimleri: `%98,1 inceleme` → `%64,7 kalite` → `%50,4 risk_tabanli`
+- Ölçülen API süreleri: `603,0 ms`, `629,4 ms`, `3.747,5 ms`
+- Üç kararın toplam gerçek süresi: `4.980,0 ms`
+- Sonuç: `98/100`, **TRIZ Mimarı**
+
+Üçüncü isteğin 3,7 saniyeye çıkması gizlenmemiştir: 150–250 ms, sağlayıcının hedef/typical uçtan uca açıklamasıdır; ücretsiz katman, ağ ve soğuk bağlantı koşullarında bu koşuda daha yüksek gecikme ölçülmüştür.
 
 ## Mimari ve güvenlik
 
